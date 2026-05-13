@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="hy">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>Getap Resort &amp; Spa — Arzni, Armenia</title>
+    <meta name="description" content="Հանգստի ու բուժման կենտրոն Արզնիում, Երևանից 16 կմ հեռու։ Շքեղ սենյակներ, Spa, ռեստորան, ջեռուցվող լողավազան։" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Non-blocking font load: page paints immediately, fonts swap in when ready -->
+    <link rel="stylesheet"
+          media="print"
+          onload="this.media='all';this.onload=null"
+          href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Noto+Serif+Armenian:wght@400;500;600;700&family=Noto+Sans+Armenian:wght@300;400;500;600&family=Outfit:wght@300;400;500;600&display=swap" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Noto+Serif+Armenian:wght@400;500;600;700&family=Noto+Sans+Armenian:wght@300;400;500;600&family=Outfit:wght@300;400;500;600&display=swap" />
+    </noscript>
+    <script>
+      /* ── Yandex Taxi deep-link ── */
+      function openTaxiToGetap() {
+        var deepLink = "yandextaxi://route?end-lat=40.31265&end-lon=44.58835&end-address=Getap%20Resort";
+        var fallback  = "https://yandex.com/maps/?rtext=~40.31265,44.58835&rtt=auto";
+        window.location.href = deepLink;
+        setTimeout(function () { window.location.href = fallback; }, 1200);
+      }
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[href*="appmetrica.yandex.com"], a[href*="redirect.appmetrica"]');
+        if (link) { e.preventDefault(); e.stopPropagation(); openTaxiToGetap(); }
+      }, true);
+
+      /* ── Pool photo carousels ── */
+      (function () {
+        var OUTDOOR = [
+          '/assets/Getap__8_(1)_1777893382113.JPG',
+          '/assets/Getap__78_1777893382177.JPG',
+          '/assets/Getap__7_(3)_1777893382209.JPG'
+        ];
+        var INDOOR = [
+          '/assets/Getap__62_(1)_1777893382247.JPG',
+          '/assets/Getap__61_(1)_1777893382313.JPG',
+          '/assets/Getap__65_(3)_1777893382351.JPG',
+          '/assets/Getap__63_(2)_1777893382393.JPG',
+          '/assets/Getap__64_(2)_1777893382437.JPG'
+        ];
+        var SAUNA = [
+          '/assets/Getap__79_(3)_1778166649823.JPG'
+        ];
+
+        function buildCarousel(section, newPhotos) {
+          if (section.__carouselDone) return;
+          var parallaxDiv = section.children[0];
+          if (!parallaxDiv) return;
+          var baseImg = parallaxDiv.querySelector('img');
+          if (!baseImg) return;
+          section.__carouselDone = true;
+
+          newPhotos.forEach(function (src) {
+            var img = document.createElement('img');
+            img.src  = src; img.alt = '';
+            img.style.cssText = 'position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity 0.75s cubic-bezier(0.4,0,0.2,1);pointer-events:none;will-change:opacity;';
+            parallaxDiv.appendChild(img);
+          });
+
+          var total = 1 + newPhotos.length, current = 0;
+          var dotsWrap = document.createElement('div');
+          dotsWrap.style.cssText = 'position:absolute;bottom:72px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;z-index:30;pointer-events:auto;';
+
+          for (var d = 0; d < total; d++) {
+            (function (idx) {
+              var dot = document.createElement('span');
+              dot.style.cssText = 'display:block;height:5px;border-radius:3px;cursor:pointer;background:rgba(255,255,255,' + (idx===0?'0.95':'0.35') + ');width:' + (idx===0?'22px':'6px') + ';transition:all 0.35s ease;';
+              dot.addEventListener('click', function () { goTo(idx); });
+              dotsWrap.appendChild(dot);
+            })(d);
+          }
+          section.appendChild(dotsWrap);
+
+          function updateDots() {
+            Array.from(dotsWrap.children).forEach(function (dot, i) {
+              dot.style.background = 'rgba(255,255,255,' + (i===current?'0.95':'0.35') + ')';
+              dot.style.width = i===current ? '22px' : '6px';
+            });
+          }
+          function goTo(idx) {
+            idx = ((idx % total) + total) % total;
+            Array.from(parallaxDiv.children).slice(1).forEach(function (img, i) { img.style.opacity = i===idx-1?'1':'0'; });
+            current = idx; updateDots();
+          }
+          var autoTimer = setInterval(function () { goTo(current + 1); }, 4000);
+          function resetTimer() { clearInterval(autoTimer); autoTimer = setInterval(function () { goTo(current + 1); }, 4000); }
+          var touchX = 0;
+          section.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+          section.addEventListener('touchend', function (e) {
+            var diff = touchX - e.changedTouches[0].clientX;
+            if (Math.abs(diff) > 55) { goTo(current + (diff > 0 ? 1 : -1)); resetTimer(); }
+          }, { passive: true });
+          var mouseX = 0, dragging = false;
+          section.addEventListener('mousedown', function (e) { mouseX = e.clientX; dragging = true; });
+          section.addEventListener('mouseup',   function (e) {
+            if (!dragging) return; dragging = false;
+            var diff = mouseX - e.clientX;
+            if (Math.abs(diff) > 55) { goTo(current + (diff > 0 ? 1 : -1)); resetTimer(); }
+          });
+          section.addEventListener('mouseleave', function () { dragging = false; });
+        }
+
+        function tryInit() {
+          var wf = document.getElementById('water-features');
+          if (!wf || wf.children.length < 3) { requestAnimationFrame(tryInit); return; }
+          var kids = wf.children;
+          if (!kids[0].querySelector('img') || !kids[1].querySelector('img') || !kids[2].querySelector('img')) { requestAnimationFrame(tryInit); return; }
+          buildCarousel(kids[0], OUTDOOR);
+          buildCarousel(kids[1], INDOOR);
+          buildCarousel(kids[2], SAUNA);
+        }
+        if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', tryInit); } else { tryInit(); }
+      })();
+    </script>
+    <!--
+      ╔══════════════════════════════════════════════════════════════════╗
+      ║  SAFARI CRITICAL PRE-FLIGHT SCRIPT                               ║
+      ║  Runs synchronously before any CSS or JS loads.                  ║
+      ║  Addresses:                                                       ║
+      ║  1. Object.hasOwn polyfill (Safari 15.3 and below)               ║
+      ║  2. Safari detection — adds data-safari attr for CSS targeting    ║
+      ║  3. Lenis GPU compositing black screen intercept                  ║
+      ║  4. Framer Motion whileInView stuck-at-opacity-0 fix              ║
+      ╚══════════════════════════════════════════════════════════════════╝
+    -->
+    <script>
+    (function() {
+      /* ── 1. Polyfills ─────────────────────────────────────────────── */
+      if (!Object.hasOwn) {
+        Object.hasOwn = function(obj, prop) {
+          return Object.prototype.hasOwnProperty.call(obj, prop);
+        };
+      }
+      if (!Array.prototype.at) {
+        Array.prototype.at = function(n) {
+          n = Math.trunc(n) || 0;
+          if (n < 0) n += this.length;
+          if (n < 0 || n >= this.length) return undefined;
+          return this[n];
+        };
+      }
+      if (!String.prototype.at) {
+        String.prototype.at = function(n) {
+          n = Math.trunc(n) || 0;
+          if (n < 0) n += this.length;
+          if (n < 0 || n >= this.length) return undefined;
+          return this[n];
+        };
+      }
+      /* ResizeObserver polyfill — required by Lenis (Safari ≤ 13.0 lacks it) */
+      if (typeof ResizeObserver === 'undefined') {
+        window.ResizeObserver = (function() {
+          function RO(cb) {
+            this._cb = cb;
+            this._els = [];
+            this._sizes = [];
+          }
+          RO.prototype.observe = function(el) {
+            if (this._els.indexOf(el) !== -1) return;
+            this._els.push(el);
+            this._sizes.push({ w: el.offsetWidth, h: el.offsetHeight });
+            if (!this._id) {
+              var self = this;
+              this._id = setInterval(function() {
+                self._els.forEach(function(el2, i) {
+                  var w = el2.offsetWidth, h = el2.offsetHeight;
+                  if (w !== self._sizes[i].w || h !== self._sizes[i].h) {
+                    self._sizes[i] = { w: w, h: h };
+                    self._cb([{ target: el2, contentRect: el2.getBoundingClientRect() }]);
+                  }
+                });
+              }, 200);
+            }
+          };
+          RO.prototype.unobserve = function(el) {
+            var i = this._els.indexOf(el);
+            if (i !== -1) { this._els.splice(i, 1); this._sizes.splice(i, 1); }
+          };
+          RO.prototype.disconnect = function() {
+            clearInterval(this._id);
+            this._id = null;
+            this._els = [];
+          };
+          return RO;
+        })();
+      }
+
+      /* ── 2. Safari detection ──────────────────────────────────────── */
+      var ua = navigator.userAgent;
+      var isSafari = /^((?!chrome|android).)*safari/i.test(ua) ||
+                     /iPad|iPhone|iPod/.test(ua);
+      var isIOS    = /iPad|iPhone|iPod/.test(ua) ||
+                     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      if (!isSafari) return;
+
+      /* Mark the document so CSS can target Safari specifically */
+      document.documentElement.setAttribute('data-safari', '');
+      if (isIOS) document.documentElement.setAttribute('data-ios', '');
+
+      /* ── 3. Lenis black screen: prevent will-change stacking  ──────
+         Lenis adds "lenis lenis-smooth" to <html>. When combined with
+         Framer Motion compositing layers this creates black GPU tiles.
+         We watch for those classes and neutralise the conflict.          */
+      var lenisObserver = new MutationObserver(function(mutations) {
+        mutations.forEach(function(m) {
+          var el = m.target;
+          if (el === document.documentElement) {
+            /* When lenis-smooth is added, force GPU layer flush on body  */
+            if (el.classList.contains('lenis-smooth')) {
+              document.body.style.webkitTransform = 'translateZ(0)';
+              /* Remove it next frame — one-time layer promotion then clear */
+              requestAnimationFrame(function() {
+                document.body.style.webkitTransform = '';
+              });
+            }
+          }
+        });
+      });
+      lenisObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class']
+      });
+
+      /* ── 4. Framer Motion whileInView stuck at opacity:0 fix ───────
+         Safari's IntersectionObserver can fire with isIntersecting:false
+         for elements already in the viewport on first load. This leaves
+         all Framer Motion whileInView elements invisible (opacity:0).
+         Fix: After React has mounted (we wait 1.2s then 2.5s as a
+         belt-and-braces approach), scan for any visible elements stuck
+         at opacity 0 or with translateY/translateX transforms and
+         reveal them. We only touch elements inside #root so we never
+         break legitimate hidden elements (tooltips, modals, etc.)       */
+      function revealStuckElements() {
+        var root = document.getElementById('root');
+        if (!root) return;
+        var all = root.querySelectorAll('*');
+        for (var i = 0; i < all.length; i++) {
+          var el = all[i];
+          var cs = window.getComputedStyle(el);
+          var op = parseFloat(cs.opacity);
+          /* Only touch elements in the viewport that are invisible */
+          if (op === 0) {
+            var rect = el.getBoundingClientRect();
+            var inViewport = rect.top < window.innerHeight &&
+                             rect.bottom > 0 &&
+                             rect.width > 0 &&
+                             rect.height > 0;
+            if (inViewport) {
+              /* Check it has an inline style (Framer Motion's signature) */
+              var inlineOp = el.style.opacity;
+              if (inlineOp === '0' || inlineOp === '0.0') {
+                el.style.opacity = '1';
+                /* Also clear any translate that might push it off-screen */
+                if (el.style.transform && el.style.transform !== 'none') {
+                  var tr = el.style.transform;
+                  if (/translateY\(\s*[^)]+px/.test(tr) || /translateX\(\s*[^)]+px/.test(tr)) {
+                    el.style.transform = 'none';
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      window.addEventListener('load', function() {
+        /* First pass: 1.2 s after load (gives Framer Motion time to animate) */
+        setTimeout(revealStuckElements, 1200);
+        /* Second pass: 2.8 s — belt-and-braces for slow devices */
+        setTimeout(revealStuckElements, 2800);
+      });
+
+      /* Also run when user scrolls (new elements enter viewport) */
+      var scrollRevealPending = false;
+      window.addEventListener('scroll', function() {
+        if (scrollRevealPending) return;
+        scrollRevealPending = true;
+        setTimeout(function() {
+          revealStuckElements();
+          scrollRevealPending = false;
+        }, 600);
+      }, { passive: true });
+
+    })();
+    </script>
+
+    <link rel="stylesheet" href="/assets/index-gvK2ak0g.css">
+
+    <style>
+      /* ══════════════════════════════════════════════════════════════
+         SAFARI DESIGN TOKEN FIX
+         Tailwind v4 places ALL tokens inside @layer utilities/theme.
+         Safari has a known bug where CSS custom properties declared
+         inside cascade layers are not reliably resolved by rules in
+         other layers or by inline styles. Re-declaring every token
+         here as UNLAYERED CSS guarantees correct resolution in all
+         Safari versions, including Safari 15.4+ where @layer is
+         supported but still has property-inheritance edge-cases.
+         Unlayered declarations win the cascade over any @layer rule.
+         ══════════════════════════════════════════════════════════════ */
+
+      /* oklch() → HSL fallbacks: oklch requires Safari 15.4+. For any
+         older Safari these palette tokens would be invalid without this. */
+      :root {
+        --color-red-50:       hsl(3,   100%, 96%);
+        --color-red-300:      hsl(0,    93%, 82%);
+        --color-red-400:      hsl(0,    91%, 71%);
+        --color-red-500:      hsl(0,    84%, 60%);
+        --color-red-600:      hsl(0,    72%, 51%);
+        --color-amber-700:    hsl(32,   95%, 44%);
+        --color-amber-800:    hsl(28,   80%, 33%);
+        --color-emerald-800:  hsl(161,  94%, 20%);
+        --color-blue-900:     hsl(213,  52%, 25%);
+        --color-gray-50:      hsl(210,  20%, 98%);
+        --color-gray-600:     hsl(220,   9%, 46%);
+        --color-gray-900:     hsl(221,  39%, 11%);
+        --color-stone-700:    hsl(20,    6%, 25%);
+        --color-black:        #000;
+        --color-white:        #fff;
+      }
+
+      /* All design tokens — unlayered */
+      :root {
+        --button-outline:              #0000001a;
+        --badge-outline:               #0000000d;
+        --opaque-button-border-intensity: -8;
+        --elevate-1:                   #00000008;
+        --elevate-2:                   #00000014;
+        --background:                  220 22% 5%;
+        --foreground:                  38 20% 93%;
+        --border:                      220 14% 14%;
+        --card:                        220 18% 8%;
+        --card-foreground:             38 20% 93%;
+        --card-border:                 220 14% 14%;
+        --sidebar:                     220 22% 5%;
+        --sidebar-foreground:          38 20% 93%;
+        --sidebar-border:              220 14% 14%;
+        --sidebar-primary:             42 72% 52%;
+        --sidebar-primary-foreground:  220 22% 5%;
+        --sidebar-accent:              220 14% 14%;
+        --sidebar-accent-foreground:   38 20% 93%;
+        --sidebar-ring:                42 72% 52%;
+        --popover:                     220 18% 8%;
+        --popover-foreground:          38 20% 93%;
+        --popover-border:              220 14% 14%;
+        --primary:                     42 72% 52%;
+        --primary-foreground:          220 22% 5%;
+        --secondary:                   220 14% 14%;
+        --secondary-foreground:        38 20% 93%;
+        --muted:                       220 14% 12%;
+        --muted-foreground:            220 8% 58%;
+        --accent:                      42 72% 52%;
+        --accent-foreground:           220 22% 5%;
+        --destructive:                 0 84% 60%;
+        --destructive-foreground:      0 0% 100%;
+        --input:                       220 14% 14%;
+        --ring:                        42 72% 52%;
+        --chart-1:                     46 65% 52%;
+        --chart-2:                     144 30% 40%;
+        --chart-3:                     200 50% 50%;
+        --chart-4:                     30 60% 50%;
+        --chart-5:                     280 40% 50%;
+        --app-font-sans:               "Outfit", "Noto Sans Armenian", system-ui, sans-serif;
+        --app-font-serif:              "Cormorant Garamond", "Noto Serif Armenian", Georgia, serif;
+        --app-font-mono:               Menlo, monospace;
+        --radius:                      0rem;
+        --shadow-2xs:                  0px 2px 0px 0px #d4af350d;
+        --shadow-xs:                   0px 2px 0px 0px #d4af350d;
+        --shadow-sm:                   0px 2px 4px 0px #0000004d;
+        --shadow:                      0px 4px 6px -1px #0000004d;
+        --shadow-md:                   0px 8px 12px -2px #0006;
+        --shadow-lg:                   0px 16px 24px -4px #00000080;
+        --shadow-xl:                   0px 24px 40px -8px #0009;
+        --shadow-2xl:                  0px 40px 60px -12px #000000b3;
+        --tracking-normal:             0em;
+        --spacing:                     .25rem;
+        /* Border tokens: pre-computed HSL (no CSS relative-color-syntax) */
+        --primary-border:              hsl(42,  72%, 44%);
+        --secondary-border:            hsl(220, 14%,  6%);
+        --muted-border:                hsl(220, 14%,  4%);
+        --accent-border:               hsl(42,  72%, 44%);
+        --destructive-border:          hsl(0,   84%, 52%);
+        --sidebar-primary-border:      hsl(42,  72%, 44%);
+        --sidebar-accent-border:       hsl(220, 14%,  6%);
+      }
+
+      /* Hard-coded colours: render correctly even before CSS vars resolve */
+      html, body {
+        background-color: #090d14 !important;  /* hsl(220,22%,5%) */
+        color: #ede8df;                          /* hsl(38,20%,93%) */
+        font-family: "Outfit", "Noto Sans Armenian", system-ui, sans-serif;
+      }
+      html {
+        -webkit-overflow-scrolling: touch;
+        /* Prevent Safari from painting a white flash before React mounts */
+        min-height: 100%;
+      }
+
+      /* ── Lenis fix for Safari ───────
+         When Lenis adds "lenis-smooth" to <html>, Safari can create
+         conflicting GPU compositing layers.
+         Solution: ensure Lenis does NOT receive will-change on html itself.     */
+      html.lenis,
+      html.lenis-smooth {
+        /* Do not use will-change on the root element in Safari */
+        will-change: auto !important;
+      }
+
+      /* ── Framer Motion: ensure whileInView sections are never
+         permanently invisible when IO is slow in Safari.
+         This CSS transition acts as a safety net: if the inline
+         opacity:0 is not cleared by JS within 3s, the CSS transition
+         overrides it. We ONLY apply this on data-safari to avoid
+         affecting Chrome/Firefox where animations are fine.             */
+      [data-safari] #root section,
+      [data-safari] #root [data-section] {
+        transition-delay: 0s !important;
+      }
+
+      /* Animations */
+      @-webkit-keyframes igDot {
+        0%,100%{ opacity:1; -webkit-transform:scale(1); transform:scale(1); }
+        50%    { opacity:0.35; -webkit-transform:scale(0.7); transform:scale(0.7); }
+      }
+      @keyframes igDot {
+        0%,100%{ opacity:1; transform:scale(1); }
+        50%    { opacity:0.35; transform:scale(0.7); }
+      }
+      @-webkit-keyframes barTickerAnim {
+        from { -webkit-transform:translateX(0); transform:translateX(0); }
+        to   { -webkit-transform:translateX(-50%); transform:translateX(-50%); }
+      }
+      @keyframes barTickerAnim {
+        from { transform:translateX(0); }
+        to   { transform:translateX(-50%); }
+      }
+    </style>
+    <link rel="stylesheet" href="/safari-fixes.css">
+  </head>
+  <body>
+    <!--
+      LOADING SPLASH — renders from raw HTML instantly, before any JS or external CSS.
+      Uses only inline styles + a tiny embedded <style> so it appears within
+      milliseconds of the first byte arriving. Fades out automatically when
+      React mounts (or after 12 s as a hard fallback).
+    -->
+    <style>
+      @keyframes splash-breathe {
+        0%,100% { opacity:.45; transform:scaleX(1);   }
+        50%      { opacity:1;   transform:scaleX(1.9); }
+      }
+      @keyframes splash-fade-out {
+        to { opacity:0; pointer-events:none; }
+      }
+      #splash.hiding { animation: splash-fade-out .65s ease forwards; }
+    </style>
+    <div id="splash" aria-hidden="true" style="
+        position:fixed;top:0;left:0;right:0;bottom:0;
+        z-index:99999;
+        background:#090d14;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;
+        font-family:Georgia,'Times New Roman',serif;">
+      <div style="
+          color:#d4af35;
+          font-size:clamp(1.4rem,4vw,2rem);
+          letter-spacing:.45em;
+          font-weight:400;
+          margin-bottom:.35rem;">GETAP</div>
+      <div style="
+          color:rgba(212,175,53,.55);
+          font-size:clamp(.45rem,.9vw,.6rem);
+          letter-spacing:.55em;
+          text-transform:uppercase;
+          margin-bottom:2.8rem;">RESORT &amp; SPA</div>
+      <div style="
+          width:36px;height:1px;
+          background:#d4af35;
+          transform-origin:center;
+          animation:splash-breathe 1.6s ease-in-out infinite;"></div>
+    </div>
+    <script>
+      /* Remove splash once React has populated #root, or after hard timeout */
+      (function() {
+        var splash = document.getElementById('splash');
+        if (!splash) return;
+        var done = false;
+        function hide() {
+          if (done) return;
+          done = true;
+          splash.classList.add('hiding');
+          setTimeout(function() {
+            if (splash.parentNode) splash.parentNode.removeChild(splash);
+          }, 700);
+        }
+        /* Poll: React sets children on #root when it mounts */
+        var poll = setInterval(function() {
+          var root = document.getElementById('root');
+          if (root && root.firstChild) { clearInterval(poll); setTimeout(hide, 150); }
+        }, 40);
+        /* Hard fallback: 12 s regardless */
+        setTimeout(function() { clearInterval(poll); hide(); }, 12000);
+      })();
+    </script>
+
+    <div id="root"></div>
+    <script src="/assets/index-CfSjvk7-.js"></script>
+
+    <!-- ── Instagram section: handled by injectBarAndGallery below ──── -->
+
+    <!-- ── Restaurant gallery extra photo + Bar section ─────────────── -->
+    <script>
+    (function injectBarAndGallery() {
+      'use strict';
+
+      var BAR_TEXTS = {
+        hy: {
+          label: 'Բար',
+          title:  'Բար',
+          subtitle: 'Ձեր հանգիստը հասնում է կատարելության Getap-ի բարում: Ընտրված գինիներ, հայկական կոնյակ, ձեռագործ կոկտեյլներ — ամեն գավաթ ստեղծված է ձեր պահի համար:',
+          ticker: 'Բար  ·  Կոնյակ  ·  Ձեռագործ Կոկտեյլ  ·  Ընտրյալ Գինիներ  ·  Getap Resort  · '
+        },
+        ru: {
+          label: 'Бар',
+          title:  'Бар',
+          subtitle: 'Завершите день в баре Getap — там, где отборные вина, армянский коньяк и авторские коктейли встречаются с тишиной горного вечера.',
+          ticker: 'Бар  ·  Коньяк  ·  Авторские Коктейли  ·  Отборные Вина  ·  Getap Resort  · '
+        },
+        en: {
+          label: 'Bar',
+          title:  'Bar',
+          subtitle: 'End your day at the Getap Bar — where fine wines, Armenian brandy and handcrafted cocktails meet the stillness of a mountain evening.',
+          ticker: 'Bar  ·  Brandy  ·  Handcrafted Cocktails  ·  Fine Wines  ·  Getap Resort  · '
+        }
+      };
+
+      var KIDS_TEXTS = {
+        hy: {
+          label: 'Մանկական Գոտի',
+          title: 'Մանկական<br>Գոտի',
+          subtitle: 'Getap-ում փոքրերն ևս ունեն իրենց աշխարհը: Մանկական գոտին լի է ժամանցով ու երևակայությամբ — ծնողներն ազատ են կատարյալ հանգիստ վայելելու:',
+          ticker: 'Մանկական Գոտի  ·  Ալտ-Հոկէյ  ·  Խաղային Ավտոմատ  ·  Softe Play  ·  Getap Resort  · '
+        },
+        ru: {
+          label: 'Детская зона',
+          title: 'Детская<br>зона',
+          subtitle: 'В Getap и самые маленькие гости найдут своё пространство. Детская зона с играми и развлечениями позволяет родителям по-настоящему отдохнуть.',
+          ticker: 'Детская Зона  ·  Аэрохоккей  ·  Игровые Автоматы  ·  Мягкие Горки  ·  Getap Resort  · '
+        },
+        en: {
+          label: 'Kids Zone',
+          title: 'Kids<br>Zone',
+          subtitle: 'At Getap, the little ones have a world of their own. A dedicated kids zone filled with activity and imagination gives parents the peace of mind to truly relax.',
+          ticker: 'Kids Zone  ·  Air Hockey  ·  Arcade Games  ·  Soft Play  ·  Getap Resort  · '
+        }
+      };
+
+      /* Reliable detection using Unicode ranges:
+         Armenian: U+0531–U+058F  |  Cyrillic: U+0400–U+04FF  |  else → English */
+      function detectLang() {
+        var restSec = document.getElementById('restaurant');
+        if (!restSec) return 'hy';
+        var label = restSec.querySelector('.section-label');
+        if (!label) return 'hy';
+        var t = (label.textContent || '').trim();
+        if (/[\u0531-\u058F\u0561-\u0587]/.test(t)) return 'hy';
+        if (/[\u0400-\u04FF]/.test(t)) return 'ru';
+        return 'en';
+      }
+
+      function updateBarLang(lang) {
+        var texts = BAR_TEXTS[lang] || BAR_TEXTS.hy;
+        var label    = document.getElementById('bar-label');
+        var title    = document.getElementById('bar-title');
+        var subtitle = document.getElementById('bar-subtitle');
+        var ticker   = document.getElementById('bar-ticker');
+        if (label)    label.textContent  = texts.label;
+        if (title)    title.innerHTML    = texts.title;
+        if (subtitle) subtitle.textContent = texts.subtitle;
+        if (ticker) {
+          ticker.innerHTML = '';
+          for (var i = 0; i < 16; i++) {
+            var sp = document.createElement('span');
+            sp.style.cssText = 'font-family:Outfit,sans-serif;font-size:10.5px;letter-spacing:0.3em;text-transform:uppercase;color:hsl(220,22%,5%);flex-shrink:0;opacity:0.75';
+            sp.textContent = texts.ticker;
+            ticker.appendChild(sp);
+          }
+        }
+      }
+
+      function updateKidsLang(lang) {
+        var texts    = KIDS_TEXTS[lang] || KIDS_TEXTS.hy;
+        var label    = document.getElementById('kids-label');
+        var title    = document.getElementById('kids-title');
+        var subtitle = document.getElementById('kids-subtitle');
+        var ticker   = document.getElementById('kids-ticker');
+        if (label)    label.textContent    = texts.label;
+        if (title)    title.innerHTML      = texts.title;
+        if (subtitle) subtitle.textContent = texts.subtitle;
+        if (ticker) {
+          ticker.innerHTML = '';
+          for (var i = 0; i < 16; i++) {
+            var sp = document.createElement('span');
+            sp.style.cssText = 'font-family:Outfit,sans-serif;font-size:10.5px;letter-spacing:0.3em;text-transform:uppercase;color:hsl(42,72%,52%);flex-shrink:0;opacity:0.85';
+            sp.textContent = texts.ticker;
+            ticker.appendChild(sp);
+          }
+        }
+      }
+
+      /* ── Build Kids Zone section (visually related to bar but mirrored) ── */
+      function buildKidsSection(lang) {
+        var texts = KIDS_TEXTS[lang] || KIDS_TEXTS.hy;
+        var BG = 'hsl(220,22%,5%)';
+
+        var section = document.createElement('section');
+        section.id = 'kids-zone';
+        section.style.cssText = 'background:' + BG + ';overflow:hidden';
+
+        /* —— Top decorative ticker strip (dark bg, gold text — inverted from bar) ——*/
+        var topStrip = document.createElement('div');
+        topStrip.style.cssText = 'width:100%;overflow:hidden;background:hsl(220,22%,8%);border-top:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07)';
+        var topInner = document.createElement('div');
+        topInner.id = 'kids-ticker';
+        topInner.style.cssText = 'display:flex;gap:0;white-space:nowrap;padding:14px 0;animation:barTickerAnim 38s linear infinite';
+        for (var i = 0; i < 16; i++) {
+          var sp = document.createElement('span');
+          sp.style.cssText = 'font-family:Outfit,sans-serif;font-size:10.5px;letter-spacing:0.3em;text-transform:uppercase;color:hsl(42,72%,52%);flex-shrink:0;opacity:0.85';
+          sp.textContent = texts.ticker;
+          topInner.appendChild(sp);
+        }
+        topStrip.appendChild(topInner);
+        section.appendChild(topStrip);
+
+        /* —— Hero image block ——————————————————————————————— */
+        var hero = document.createElement('div');
+        hero.style.cssText = 'position:relative;width:100%;height:100vh;overflow:hidden';
+
+        var img = document.createElement('img');
+        img.id  = 'kids-hero-img';
+        img.src = '/assets/Getap__34_(5)_1778420701505.JPG';
+        img.alt = 'Kids Zone at Getap Resort';
+        img.style.cssText = 'position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:115%;object-fit:cover;object-position:center top;will-change:transform;-webkit-transform:translateZ(0);transform:translateZ(0)';
+        hero.appendChild(img);
+
+        /* gradients — slightly different angle for variety */
+        var grad = document.createElement('div');
+        grad.style.cssText = 'position:absolute;top:0;right:0;bottom:0;left:0;inset:0;background:linear-gradient(to bottom,hsla(220,22%,5%,0.55) 0%,transparent 35%,hsla(220,22%,5%,0.85) 100%)';
+        hero.appendChild(grad);
+
+        var sideGrad = document.createElement('div');
+        sideGrad.style.cssText = 'position:absolute;top:0;right:0;bottom:0;left:0;inset:0;background:linear-gradient(to left,hsla(220,22%,5%,0.75) 0%,transparent 55%)';
+        hero.appendChild(sideGrad);
+
+        /* —— Right-side text (mirrored from bar's left) ——— */
+        var rightWrap = document.createElement('div');
+        rightWrap.style.cssText = 'position:absolute;top:50%;right:2.5rem;transform:translateY(-50%);z-index:10;text-align:right';
+
+        var rightInner = document.createElement('div');
+        rightInner.id = 'kids-right-inner';
+        rightInner.style.cssText = 'display:flex;flex-direction:column;align-items:flex-end;gap:1.5rem;opacity:0;transform:translateX(30px);transition:opacity 0.8s ease,transform 0.8s ease';
+
+        var labelEl = document.createElement('p');
+        labelEl.id = 'kids-label';
+        labelEl.className = 'section-label';
+        labelEl.style.marginBottom = '1rem';
+        labelEl.textContent = texts.label;
+
+        /* gold line — right-aligned */
+        var goldLine = document.createElement('div');
+        goldLine.className = 'gold-line';
+        goldLine.style.cssText = 'margin-bottom:1.75rem;margin-left:auto';
+
+        var titleEl = document.createElement('h2');
+        titleEl.id = 'kids-title';
+        titleEl.style.cssText = "font-family:'DM Serif Display',serif;color:#fff;line-height:1;font-size:clamp(2.5rem,6vw,6rem);text-align:right";
+        titleEl.innerHTML = texts.title;
+
+        rightInner.appendChild(labelEl);
+        rightInner.appendChild(goldLine);
+        rightInner.appendChild(titleEl);
+        rightWrap.appendChild(rightInner);
+        hero.appendChild(rightWrap);
+
+        /* —— Bottom-left subtitle (mirrored from bar's bottom-right) ——— */
+        var leftWrap = document.createElement('div');
+        leftWrap.style.cssText = 'position:absolute;bottom:2.5rem;left:2.5rem;z-index:10;max-width:20rem;text-align:left';
+
+        var leftInner = document.createElement('div');
+        leftInner.id = 'kids-left-inner';
+        leftInner.style.cssText = 'opacity:0;transform:translateY(20px);transition:opacity 0.8s 0.4s ease,transform 0.8s 0.4s ease';
+
+        var subtitleEl = document.createElement('p');
+        subtitleEl.id = 'kids-subtitle';
+        subtitleEl.style.cssText = 'color:rgba(255,255,255,0.78);font-family:Outfit,sans-serif;font-size:0.875rem;line-height:1.75;font-weight:300';
+        subtitleEl.textContent = texts.subtitle;
+
+        leftInner.appendChild(subtitleEl);
+        leftWrap.appendChild(leftInner);
+        hero.appendChild(leftWrap);
+
+        section.appendChild(hero);
+        return section;
+      }
+
+      function setupKidsParallax() {
+        var hero = document.querySelector('#kids-zone > div:nth-child(2)');
+        var img  = document.getElementById('kids-hero-img');
+        if (!hero || !img) return;
+        window.addEventListener('scroll', function () {
+          var rect = hero.getBoundingClientRect();
+          if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+          var progress = -rect.top / window.innerHeight;
+          img.style.transform = 'translateY(' + (progress * window.innerHeight * 0.25) + 'px)';
+        }, { passive: true });
+      }
+
+      function setupKidsAnimations() {
+        var kidsSec = document.getElementById('kids-zone');
+        if (!kidsSec) return;
+        var obs = new IntersectionObserver(function (entries) {
+          if (!entries[0].isIntersecting) return;
+          var r = document.getElementById('kids-right-inner');
+          var l = document.getElementById('kids-left-inner');
+          if (r) { r.style.opacity = '1'; r.style.transform = 'translateX(0)'; }
+          if (l) { l.style.opacity = '1'; l.style.transform = 'translateY(0)'; }
+          obs.disconnect();
+        }, { threshold: 0.15 });
+        obs.observe(kidsSec);
+      }
+
+      /* ── Add the new food photo to restaurant gallery ── */
+      function injectFoodPhoto(restSec) {
+        if (restSec.__foodInjected) return;
+        var grid = restSec.querySelector('[class*="grid-cols"]');
+        if (!grid) return;
+        restSec.__foodInjected = true;
+
+        var item = document.createElement('div');
+        item.style.cssText = 'overflow:hidden;position:relative;opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;'; item.style.aspectRatio = '4/3'; item.style.paddingBottom = ''; if (!('aspectRatio' in item.style)) { item.style.paddingBottom = '75%'; item.style.height = '0'; item.style.overflow = 'hidden'; }
+
+        var img = document.createElement('img');
+        img.src = '/assets/Getap__71_(3)_1778418631428.JPG';
+        img.alt = 'Restaurant food';
+        img.style.cssText = 'width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease';
+        img.addEventListener('mouseover', function () { this.style.transform = 'scale(1.07)'; });
+        img.addEventListener('mouseout',  function () { this.style.transform = 'scale(1)'; });
+        item.appendChild(img);
+        grid.appendChild(item);
+
+        var obs = new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting) {
+            item.style.opacity = '1';
+            item.style.transform = 'translateY(0)';
+            obs.disconnect();
+          }
+        }, { threshold: 0.05 });
+        obs.observe(item);
+      }
+
+      /* ── Build the full bar section ── */
+      function buildBarSection(lang) {
+        var texts = BAR_TEXTS[lang] || BAR_TEXTS.hy;
+        var BG  = 'hsl(220,22%,5%)';
+        var GOLD = 'hsl(42,72%,52%)';
+
+        var section = document.createElement('section');
+        section.id = 'bar';
+        section.style.cssText = 'background:' + BG + ';overflow:hidden';
+
+        /* —— Hero ——————————————————————————————————————————— */
+        var hero = document.createElement('div');
+        hero.style.cssText = 'position:relative;width:100%;height:100vh;overflow:hidden';
+
+        var img = document.createElement('img');
+        img.id  = 'bar-hero-img';
+        img.src = '/assets/Getap__72_(2)_1778418631430.JPG';
+        img.alt = 'Bar & Lounge at Getap Resort';
+        img.style.cssText = 'position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:115%;object-fit:cover;object-position:center;will-change:transform;-webkit-transform:translateZ(0);transform:translateZ(0)';
+        hero.appendChild(img);
+
+        var darkOverlay = document.createElement('div');
+        darkOverlay.id = 'bar-dark-overlay';
+        darkOverlay.style.cssText = 'position:absolute;top:0;right:0;bottom:0;left:0;inset:0;background:rgba(0,0,0,0);transition:background 0.1s linear';
+        hero.appendChild(darkOverlay);
+
+        var grad = document.createElement('div');
+        grad.style.cssText = 'position:absolute;top:0;right:0;bottom:0;left:0;inset:0;background:linear-gradient(to bottom,hsla(220,22%,5%,0.6) 0%,transparent 40%,hsla(220,22%,5%,0.9) 100%)';
+        hero.appendChild(grad);
+
+        /* Left overlay text — matches restaurant layout exactly */
+        var leftWrap = document.createElement('div');
+        leftWrap.style.cssText = 'position:absolute;top:50%;left:2rem;transform:translateY(-50%);z-index:10';
+
+        var leftInner = document.createElement('div');
+        leftInner.id = 'bar-left-inner';
+        leftInner.style.cssText = 'display:flex;flex-direction:column;align-items:flex-start;gap:1.5rem;opacity:0;transform:translateX(-30px);transition:opacity 0.8s ease,transform 0.8s ease';
+
+        var labelEl = document.createElement('p');
+        labelEl.id = 'bar-label';
+        labelEl.className = 'section-label';
+        labelEl.style.marginBottom = '1rem';
+        labelEl.textContent = texts.label;
+
+        var goldLine = document.createElement('div');
+        goldLine.className = 'gold-line';
+        goldLine.style.marginBottom = '1.75rem';
+
+        var titleEl = document.createElement('h2');
+        titleEl.id = 'bar-title';
+        titleEl.style.cssText = "font-family:'DM Serif Display',serif;color:#fff;line-height:1;font-size:clamp(2.5rem,6vw,6rem)";
+        titleEl.innerHTML = texts.title;
+
+        leftInner.appendChild(goldLine);
+        leftInner.appendChild(titleEl);
+        leftWrap.appendChild(leftInner);
+        hero.appendChild(leftWrap);
+
+        /* Right / bottom subtitle */
+        var rightWrap = document.createElement('div');
+        rightWrap.style.cssText = 'position:absolute;bottom:2.5rem;right:2rem;z-index:10;max-width:20rem;text-align:right';
+
+        var rightInner = document.createElement('div');
+        rightInner.id = 'bar-right-inner';
+        rightInner.style.cssText = 'opacity:0;transform:translateY(20px);transition:opacity 0.8s 0.4s ease,transform 0.8s 0.4s ease';
+
+        var subtitleEl = document.createElement('p');
+        subtitleEl.id = 'bar-subtitle';
+        subtitleEl.style.cssText = "font-family:Outfit,sans-serif;color:rgba(255,255,255,0.6);font-size:clamp(0.875rem,1.2vw,1rem);line-height:1.7";
+        subtitleEl.textContent = texts.subtitle;
+
+        rightInner.appendChild(subtitleEl);
+        rightWrap.appendChild(rightInner);
+        hero.appendChild(rightWrap);
+
+        section.appendChild(hero);
+
+        /* —— Scrolling gold ticker strip ——————————————————— */
+        var tickerWrap = document.createElement('div');
+        tickerWrap.style.cssText = 'background:' + GOLD + ';overflow:hidden;padding:1rem 0;user-select:none';
+
+        var ticker = document.createElement('div');
+        ticker.id = 'bar-ticker';
+        ticker.style.cssText = 'display:flex;white-space:nowrap;gap:2.5rem;animation:barTickerAnim 28s linear infinite';
+
+        for (var i = 0; i < 16; i++) {
+          var sp = document.createElement('span');
+          sp.style.cssText = 'font-family:Outfit,sans-serif;font-size:10.5px;letter-spacing:0.3em;text-transform:uppercase;color:hsl(220,22%,5%);flex-shrink:0;opacity:0.75';
+          sp.textContent = texts.ticker;
+          ticker.appendChild(sp);
+        }
+
+        tickerWrap.appendChild(ticker);
+        section.appendChild(tickerWrap);
+
+        return section;
+      }
+
+      /* ── Parallax scroll for bar hero ── */
+      function setupBarParallax() {
+        var hero    = document.querySelector('#bar > div:first-child');
+        var img     = document.getElementById('bar-hero-img');
+        var overlay = document.getElementById('bar-dark-overlay');
+        if (!hero || !img) return;
+
+        window.addEventListener('scroll', function () {
+          var rect = hero.getBoundingClientRect();
+          if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+          var progress  = -rect.top / window.innerHeight;
+          var yOffset   = progress * window.innerHeight * 0.25;
+          img.style.transform = 'translateY(' + yOffset + 'px)';
+          var opacity = Math.min(0.4, Math.max(0, (progress - 0.1) * 0.5));
+          overlay.style.background = 'rgba(0,0,0,' + opacity + ')';
+        }, { passive: true });
+      }
+
+      /* ── IntersectionObserver: animate text in on scroll ── */
+      function setupBarAnimations() {
+        var barSec = document.getElementById('bar');
+        if (!barSec) return;
+        var obs = new IntersectionObserver(function (entries) {
+          if (!entries[0].isIntersecting) return;
+          var l = document.getElementById('bar-left-inner');
+          var r = document.getElementById('bar-right-inner');
+          if (l) { l.style.opacity = '1'; l.style.transform = 'translateX(0)'; }
+          if (r) { r.style.opacity = '1'; r.style.transform = 'translateY(0)'; }
+          obs.disconnect();
+        }, { threshold: 0.15 });
+        obs.observe(barSec);
+      }
+
+      var IG_TEXTS = {
+        hy: {
+          label:     'Սոց. Ցանց',
+          tagline:   'Հետևեք մեզ Instagram-ում՝ հայ բնությամբ ոգեշնչված պահերի, հանգստի և անձնական պատմությունների համար:',
+          followers: 'Հետևորդ',
+          btn:       'Հետևել Instagram-ում',
+          ticker:    'Instagram  ·  @getap_resort_arzni  ·  Getap Resort  ·  Arzni  · '
+        },
+        ru: {
+          label:     'Соц. сети',
+          tagline:   'Следите за нами в Instagram — горные пейзажи, курортная жизнь и сезонные истории из Арзни.',
+          followers: 'Подписчики',
+          btn:       'Смотреть в Instagram',
+          ticker:    'Instagram  ·  @getap_resort_arzni  ·  Getap Resort  ·  Арзни  · '
+        },
+        en: {
+          label:     'Social',
+          tagline:   'Follow us on Instagram for mountain moments, resort life and seasonal stories from Arzni.',
+          followers: 'Followers',
+          btn:       'Follow on Instagram',
+          ticker:    'Instagram  ·  @getap_resort_arzni  ·  Getap Resort  ·  Arzni  · '
+        }
+      };
+
+      function updateIgLang(lang) {
+        var texts = IG_TEXTS[lang] || IG_TEXTS.hy;
+        var label   = document.getElementById('ig-new-label');
+        var tagline = document.getElementById('ig-new-tagline');
+        var flabel  = document.getElementById('ig-new-flabel');
+        var btn     = document.getElementById('ig-new-btn');
+        if (label)   label.textContent   = texts.label;
+        if (tagline) tagline.textContent = texts.tagline;
+        if (flabel)  flabel.textContent  = texts.followers;
+        if (btn)     btn.textContent     = texts.btn;
+      }
+
+      function fmtFollowers(n) {
+        if (!n || isNaN(n)) return null;
+        if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+        if (n >= 10000)   return Math.round(n / 1000) + 'K';
+        if (n >= 1000)    return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+        return String(n);
+      }
+
+      function animateCount(el, target) {
+        var start = 0, duration = 1800, startTime = null;
+        function step(ts) {
+          if (!startTime) startTime = ts;
+          var pct = Math.min((ts - startTime) / duration, 1);
+          var ease = 1 - Math.pow(1 - pct, 3);
+          el.textContent = fmtFollowers(Math.floor(start + (target - start) * ease)) || '—';
+          if (pct < 1) requestAnimationFrame(step);
+          else el.textContent = fmtFollowers(target) || '—';
+        }
+        requestAnimationFrame(step);
+      }
+
+      var _igLastCount = null;
+
+      function fetchAndDisplayFollowers() {
+        var countEl = document.getElementById('ig-new-count');
+        if (!countEl) return;
+        fetch('/.netlify/functions/instagram')
+          .then(function(r) { return r.json(); })
+          .then(function(data) {
+            if (data && data.followers) {
+              var f = data.followers;
+              if (f.includes('K') || f.includes('M')) {
+                countEl.textContent = f;
+              } else {
+                var num = parseInt(f.replace(/,/g, ''), 10);
+                if (!isNaN(num)) animateCount(countEl, num);
+                else countEl.textContent = f;
+              }
+            }
+          })
+          .catch(function(e) {
+            console.error(e);
+          });
+      }
+
+      /* ── Build new Instagram section (no photos — centered editorial) ── */
+      function buildInstagramSection(lang) {
+        var texts = IG_TEXTS[lang] || IG_TEXTS.hy;
+        var BG   = 'hsl(220,22%,5%)';
+        var GOLD = 'hsl(42,72%,52%)';
+
+        var section = document.createElement('section');
+        section.id = 'instagram-v2';
+        section.style.cssText = 'background:' + BG + ';overflow:hidden;position:relative';
+
+        /* ── Top scrolling ticker strip ── */
+        var topStrip = document.createElement('div');
+        topStrip.style.cssText = 'width:100%;overflow:hidden;background:hsl(220,22%,8%);border-top:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07)';
+        var topInner = document.createElement('div');
+        topInner.id = 'ig-ticker';
+        topInner.style.cssText = 'display:flex;gap:0;white-space:nowrap;padding:14px 0;animation:barTickerAnim 40s linear infinite';
+        for (var ti = 0; ti < 20; ti++) {
+          var tsp = document.createElement('span');
+          tsp.style.cssText = 'font-family:Outfit,sans-serif;font-size:10.5px;letter-spacing:0.28em;text-transform:uppercase;color:rgba(225,48,108,0.65);flex-shrink:0';
+          tsp.textContent = texts.ticker;
+          topInner.appendChild(tsp);
+        }
+        topStrip.appendChild(topInner);
+        section.appendChild(topStrip);
+
+        /* ── Ambient Instagram gradient glow ── */
+        var glow = document.createElement('div');
+        glow.style.cssText = 'position:absolute;top:0;right:0;bottom:0;left:0;inset:0;pointer-events:none;opacity:0.1;background:radial-gradient(ellipse 70% 70% at 50% 50%,#c13584 0%,#e1306c 30%,#f77737 65%,transparent 100%)';
+        section.appendChild(glow);
+
+        /* ── Centered content wrapper ── */
+        var wrap = document.createElement('div');
+        wrap.id = 'ig-new-wrap';
+        wrap.style.cssText = [
+          'position:relative;z-index:1;',
+          'display:flex;flex-direction:column;align-items:center;text-align:center;',
+          'padding:6rem 2rem 7rem;',
+          'opacity:0;transform:translateY(32px);',
+          'transition:opacity 0.9s ease,transform 0.9s ease'
+        ].join('');
+
+        /* Section label */
+        var labelEl = document.createElement('p');
+        labelEl.id = 'ig-new-label';
+        labelEl.className = 'section-label';
+        labelEl.style.marginBottom = '1.75rem';
+        labelEl.textContent = texts.label;
+        wrap.appendChild(labelEl);
+
+        /* Instagram gradient icon */
+        var iconWrap = document.createElement('div');
+        iconWrap.style.cssText = 'width:64px;height:64px;margin-bottom:2rem;flex-shrink:0';
+        iconWrap.innerHTML = '<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%"><defs><radialGradient id="igG3" cx="30%" cy="107%" r="130%"><stop offset="0%" stop-color="#fdf497"/><stop offset="10%" stop-color="#fdf497"/><stop offset="28%" stop-color="#fd5949"/><stop offset="53%" stop-color="#d6249f"/><stop offset="74%" stop-color="#285AEB"/></radialGradient></defs><rect x="2" y="2" width="44" height="44" rx="12" fill="url(#igG3)"/><circle cx="24" cy="24" r="10" stroke="white" stroke-width="2.8" fill="none"/><circle cx="35" cy="13" r="2.5" fill="white"/></svg>';
+        wrap.appendChild(iconWrap);
+
+        /* Handle */
+        var handleEl = document.createElement('h2');
+        handleEl.style.cssText = "font-family:'DM Serif Display',serif;color:#fff;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:0.01em;margin-bottom:1.25rem;line-height:1.1";
+        handleEl.textContent = '@getap_resort_arzni';
+        wrap.appendChild(handleEl);
+
+        /* Gold divider */
+        var goldDiv = document.createElement('div');
+        goldDiv.className = 'gold-line';
+        goldDiv.style.cssText = 'margin:0 auto 2.5rem';
+        wrap.appendChild(goldDiv);
+
+        /* Live dot + count row */
+        var statRow = document.createElement('div');
+        statRow.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:0.6rem';
+
+        var dotEl = document.createElement('span');
+        dotEl.style.cssText = 'width:10px;height:10px;border-radius:50%;background:#e1306c;display:inline-block;animation:igDot 1.6s ease-in-out infinite;flex-shrink:0';
+        statRow.appendChild(dotEl);
+
+        var countNum = document.createElement('span');
+        countNum.id = 'ig-new-count';
+        countNum.style.cssText = "font-family:'DM Serif Display',serif;color:#fff;font-size:clamp(3rem,8vw,6rem);line-height:1;letter-spacing:-0.03em";
+        countNum.textContent = '…';
+        statRow.appendChild(countNum);
+
+        wrap.appendChild(statRow);
+
+        /* Followers label */
+        var countLabel = document.createElement('p');
+        countLabel.id = 'ig-new-flabel';
+        countLabel.style.cssText = 'font-family:Outfit,sans-serif;font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:2.5rem';
+        countLabel.textContent = texts.followers;
+        wrap.appendChild(countLabel);
+
+        /* Tagline */
+        var taglineEl = document.createElement('p');
+        taglineEl.id = 'ig-new-tagline';
+        taglineEl.style.cssText = 'font-family:Outfit,sans-serif;font-size:0.95rem;line-height:1.8;color:rgba(255,255,255,0.55);margin-bottom:2.75rem;max-width:440px';
+        taglineEl.textContent = texts.tagline;
+        wrap.appendChild(taglineEl);
+
+        /* CTA button */
+        var btn = document.createElement('a');
+        btn.id = 'ig-new-btn';
+        btn.href = 'https://www.instagram.com/getap_resort_arzni/';
+        btn.target = '_blank';
+        btn.rel = 'noopener noreferrer';
+        btn.textContent = texts.btn;
+        btn.style.cssText = [
+          'display:inline-flex;align-items:center;gap:0.6rem;',
+          'padding:0.9rem 2.5rem;',
+          'font-family:Outfit,sans-serif;font-size:0.78rem;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;',
+          'border:1px solid ' + GOLD + ';color:' + GOLD + ';',
+          'background:transparent;',
+          'transition:background 0.28s ease,color 0.28s ease'
+        ].join('');
+        btn.addEventListener('mouseenter', function() { btn.style.background = GOLD; btn.style.color = BG; });
+        btn.addEventListener('mouseleave', function() { btn.style.background = 'transparent'; btn.style.color = GOLD; });
+        wrap.appendChild(btn);
+
+        section.appendChild(wrap);
+        return section;
+      }
+
+      function setupInstagramSection() {
+        var old = document.getElementById('instagram');
+        if (old) old.style.display = 'none';
+
+        var newSec = document.getElementById('instagram-v2');
+        if (!newSec) return;
+
+        var wrap = document.getElementById('ig-new-wrap');
+
+        var obs = new IntersectionObserver(function(entries) {
+          if (!entries[0].isIntersecting) return;
+          if (wrap) { wrap.style.opacity = '1'; wrap.style.transform = 'translateY(0)'; }
+          fetchAndDisplayFollowers();
+          obs.disconnect();
+        }, { threshold: 0.12 });
+        obs.observe(newSec);
+
+        if (window.innerWidth <= 768 && wrap) {
+          wrap.style.opacity = '1'; wrap.style.transform = 'none';
+        }
+      }
+
+      /* ── Watch for language changes ── */
+      /* Primary: intercept clicks on language switcher buttons in the nav.
+         The bundle uses short labels "ՀԱՅ" / "РУС" / "ENG" and language codes
+         "hy" / "ru" / "en" — match by detecting Unicode script of the button text.
+         Fallback: MutationObserver on the restaurant section label. */
+      function watchLangChange() {
+        /* Click intercept — fires immediately when user picks a language */
+        document.addEventListener('click', function (e) {
+          var btn = e.target && e.target.closest('button');
+          if (!btn) return;
+          var txt = (btn.textContent || '').trim();
+          var lang = null;
+          if (/[\u0531-\u058F\u0561-\u0587]/.test(txt)) lang = 'hy';  /* Armenian chars */
+          else if (/[\u0400-\u04FF]/.test(txt)) lang = 'ru';           /* Cyrillic chars */
+          else if (/\bENG\b|\bEnglish\b/i.test(txt)) lang = 'en';
+          if (lang) {
+            /* Wait one frame for React to re-render, then apply */
+            requestAnimationFrame(function () { updateBarLang(lang); updateKidsLang(lang); updateIgLang(lang); });
+          }
+        }, true); /* capture phase so we run before React handlers */
+
+        /* Fallback MutationObserver — catches any re-render of the restaurant label */
+        var restSec = document.getElementById('restaurant');
+        if (!restSec) return;
+        var lastLang = detectLang();
+        var mo = new MutationObserver(function () {
+          var newLang = detectLang();
+          if (newLang !== lastLang) { lastLang = newLang; updateBarLang(newLang); updateKidsLang(newLang); updateIgLang(newLang); }
+        });
+        mo.observe(restSec, { subtree: true, childList: true, characterData: true });
+      }
+
+      /* ── Main init loop (wait for React to render #restaurant) ── */
+      function init() {
+        var restSec = document.getElementById('restaurant');
+        if (!restSec || !restSec.querySelector('img')) {
+          requestAnimationFrame(init);
+          return;
+        }
+
+        injectFoodPhoto(restSec);
+
+        if (!document.getElementById('bar')) {
+          var lang   = detectLang();
+          var barSec = buildBarSection(lang);
+          restSec.parentNode.insertBefore(barSec, restSec.nextSibling);
+          var kidsSec = buildKidsSection(lang);
+          barSec.parentNode.insertBefore(kidsSec, barSec.nextSibling);
+
+          /* Find original #instagram section and insert new one right before it */
+          var oldIg = document.getElementById('instagram');
+          if (oldIg && !document.getElementById('instagram-v2')) {
+            var igSec = buildInstagramSection(lang);
+            oldIg.parentNode.insertBefore(igSec, oldIg);
+          }
+
+          setTimeout(function () {
+            setupBarParallax();
+            setupBarAnimations();
+            setupKidsParallax();
+            setupKidsAnimations();
+            setupInstagramSection();
+            watchLangChange();
+          }, 120);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () { requestAnimationFrame(init); });
+      } else {
+        requestAnimationFrame(init);
+      }
+    })();
+    </script>
+
+  </body>
+</html>
